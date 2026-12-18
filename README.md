@@ -161,15 +161,6 @@ npm run dev        # http://localhost:5173 (landing) · /app/ (dashboard)
 | `xiao_bancada` | Tracker sem botão soldado, alimentado por powerbank (não dorme) |
 | `wokwi` | Simulador no VS Code, com um GPS simulado |
 
-**Produção**
-
-```bash
-docker build --platform linux/amd64 -t ghcr.io/<user>/calssist:<versão> .
-docker push ghcr.io/<user>/calssist:<versão>
-# na VM, com o docker-compose.yml e o .env (ver .env.example):
-docker compose pull && docker compose up -d
-```
-
 ## Estrutura
 
 ```
