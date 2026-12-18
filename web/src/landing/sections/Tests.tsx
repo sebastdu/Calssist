@@ -5,7 +5,7 @@ import { TESTS } from '../tests'
 export function Tests() {
   return (
     <section className="band has-chalk" id="testes">
-      <Chalk left="stopwatch" right="graph" />
+      <Chalk left="satellite" right="upload" />
       <div className="wrap">
         <h2 className="rv">Testado no campo.</h2>
         <p className="lead rv">Resultados reais do protótipo, atualizados à medida que o projeto avança.</p>
