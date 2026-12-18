@@ -86,6 +86,8 @@ flowchart LR
 
 **Ligações**
 
+<p align="center"><img src="docs/img/ligacoes.svg" alt="Esquema de ligações do tracker" width="100%"></p>
+
 | Pino do XIAO | Liga a |
 | :--- | :--- |
 | D6 / D7 | GPS (UART), pelo encaixe |
