@@ -1,0 +1,58 @@
+/* Calssist — base partilhada pela landing e pelo dashboard.
+   Cores: relvado noturno #06100c, giz #eaf6f0, verde do logo #1EE89D, âmbar #ffc83d, coral de sprint #ff5a4e
+   Tipos: Barlow Condensed (placar, títulos) + Barlow (texto) */
+:root {
+  color-scheme: dark;
+  --bg: #06100c; --bg2: #0a1712; --panel: #0d1d16;
+  --line: rgba(234, 246, 240, .13);
+  --ink: #eaf6f0; --mute: #9db7ab;
+  --g: #1EE89D; --amb: #ffc83d; --hot: #ff5a4e; --walk: #6f9a8a;
+  --cond: "Barlow Condensed", Barlow, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Barlow, system-ui, sans-serif; overflow-x: clip }
+a { color: inherit }
+img, svg, canvas { display: block }
+
+.band { padding-block: clamp(36px, 5vw, 72px); padding-inline: max(5vw, 16px) }
+.wrap { max-width: 1240px; margin: 0 auto }
+.alt { background: var(--bg2); border-block: 1px solid var(--line) }
+h1, h2 { font-family: var(--cond); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; margin: 0 }
+h1 { font-size: clamp(40px, 5vw, 62px) }
+h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 12px }
+.lead { font-size: 18px; color: var(--mute); max-width: 60ch; margin: 14px 0 0 }
+.note { font-size: 14px; color: var(--mute) }
+
+button { font: 600 16px Barlow, sans-serif; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer }
+button:hover { border-color: var(--g) }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--g); outline-offset: 2px }
+.play { background: var(--g); color: #04130c; border-color: var(--g) }
+
+/* navegação */
+.nav { position: sticky; top: 0; z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line) }
+.nav .wrap { display: flex; align-items: center; gap: 20px; padding: 12px max(5vw, 16px); flex-wrap: wrap; max-width: calc(1240px + 2 * max(5vw, 16px)) }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--cond); text-decoration: none }
+.nav .links { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap }
+.nav .links a { position: relative; text-decoration: none; color: var(--mute); font-weight: 500 }
+.nav .links a:hover { color: var(--g) }
+.nav .links a.cur { color: var(--ink) }
+.nav .links a.cur::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--g) }
+.prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--g); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none }
+
+/* animações de entrada: só com a classe .anim (ligada no <head>); sem ela fica tudo no estado final */
+.anim .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) }
+.anim .rv.in { opacity: 1; transform: none }
+.anim tr.rv { transform: translateX(-16px) }
+/* títulos entram da esquerda com uma máscara (não clip-path: o IntersectionObserver
+   considera o clip-path e um título 100% recortado nunca "entrava" no ecrã) */
+.anim h2.rv { opacity: 1; transform: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  transition: -webkit-mask-position .9s cubic-bezier(.7, 0, .2, 1) var(--d, 0s), mask-position .9s cubic-bezier(.7, 0, .2, 1) var(--d, 0s) }
+.anim h2.rv.in { -webkit-mask-position: 0 0; mask-position: 0 0 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  * { transition: none !important }
+}

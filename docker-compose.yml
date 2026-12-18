@@ -1,0 +1,29 @@
+# Na VM (pasta ~/calssist com este ficheiro e o .env):
+#   mkdir -p data && sudo chown 10001:10001 data     (o contentor corre como o utilizador 10001, sem root)
+#   docker compose pull && docker compose up -d
+# Passo a passo completo: nas notas privadas (notas/DEPLOY.md, fora do Git)
+services:
+  calssist:
+    image: ghcr.io/<user>/calssist:0.5
+    restart: unless-stopped
+    env_file: .env
+    # sem "ports": não fica exposto na VM. Só o Caddy (contentor das Faturas) lhe chega, pela rede dele,
+    # com o nome "calssist" (Caddyfile: reverse_proxy calssist:8000)
+    networks: [caddy]
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  caddy:
+    external: true
+    name: faturas_default    # confirmar com: docker network ls

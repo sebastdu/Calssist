@@ -1,0 +1,49 @@
+
+/* tracker: emparelhar e lista */
+.trk-headline { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+.trk-ok { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(30, 232, 157, .1); border: 1px solid rgba(30, 232, 157, .4) }
+.trk-ok > div { flex: 1 1 auto; display: grid }
+.trk-pair { margin-top: 16px; padding: 28px; border-radius: 16px; border: 1.5px solid rgba(30, 232, 157, .45); background: rgba(30, 232, 157, .05); display: flex; gap: 36px; align-items: center; flex-wrap: wrap }
+.trk-pair.expired { border-color: rgba(255, 200, 61, .5); background: rgba(255, 200, 61, .05) }
+.trk-pair.expired .trk-code span { color: var(--mute); text-decoration: line-through }
+.trk-code { display: flex; gap: 8px }
+.trk-code span { width: 52px; height: 72px; display: grid; place-items: center; border-radius: 10px; background: var(--bg2); border: 1px solid rgba(234, 246, 240, .16); font: 800 46px/1 var(--cond); color: var(--g) }
+.trk-code span.gap { margin-left: 14px }
+.trk-pair-txt { flex: 1 1 300px; display: grid; gap: 6px }
+.trk-pair-txt > b { font: 700 22px/1.2 var(--cond) }
+.trk-pair-txt ol { margin: 6px 0 0; padding-left: 20px; color: var(--mute); font-size: 15px; display: grid; gap: 4px }
+.trk-pair-txt .note { margin: 0 }
+.trk-wait { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.trk-wait .note { font: 500 14px Barlow, sans-serif }
+.trk-wait i { width: 10px; height: 10px; border-radius: 50%; background: var(--g); animation: trk-pulse 1.4s ease-in-out infinite }
+@keyframes trk-pulse { 0%, 100% { opacity: 1; transform: scale(1) } 50% { opacity: .35; transform: scale(.7) } }
+@media (prefers-reduced-motion: reduce) { .trk-wait i { animation: none } }
+.trk-pair-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px }
+.trk-dev { font-size: 13px }
+.trk-dev code, .trk-main code { font: 500 13px ui-monospace, monospace; color: var(--ink) }
+.trk-list { list-style: none; margin: 18px 0 0; padding: 0 }
+.trk-list.off { opacity: .6; margin-top: 8px }
+.trk-list li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(234, 246, 240, .08) }
+.trk-list li > svg { flex: 0 0 auto; margin-top: 2px }
+.trk-main { flex: 1 1 auto; display: grid; gap: 3px; min-width: 0 }
+.trk-main > b { font: 700 22px/1.15 var(--cond) }
+.trk-main .note { font-size: 14px; overflow-wrap: anywhere }
+.trk-tag { margin-left: 10px; font: 700 12px Barlow, sans-serif; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(234, 246, 240, .25); color: var(--mute); vertical-align: middle }
+.trk-seen { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mute) }
+.trk-seen i { width: 8px; height: 8px; border-radius: 50%; background: rgba(234, 246, 240, .3) }
+.trk-seen.on { color: var(--g) }
+.trk-seen.on i { background: var(--g); box-shadow: 0 0 0 4px rgba(30, 232, 157, .18) }
+.trk-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+.trk-rename { display: flex; gap: 8px; max-width: 420px }
+.trk-confirm { margin-top: 10px; padding: 14px; border-radius: 10px; border: 1px solid rgba(255, 90, 78, .45); background: rgba(255, 90, 78, .06); display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.trk-confirm p { flex: 1 1 100%; margin: 0; color: #ffb3ab; font-size: 15px }
+.link-btn { background: none; border: 0; min-height: 40px; padding: 0; margin-top: 12px; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; font-size: 14px }
+.link-btn:hover { color: var(--g) }
+
+@media (max-width: 700px) {
+  .trk-pair { padding: 20px; gap: 20px }
+  .trk-code span { width: 42px; height: 60px; font-size: 38px }
+  .trk-code span.gap { margin-left: 8px }
+  .trk-list li { flex-wrap: wrap }
+  .trk-actions { flex: 1 1 100%; justify-content: flex-start; padding-left: 50px }
+}

@@ -1,0 +1,1 @@
+"""Calssist — API (FastAPI + SQLite)."""

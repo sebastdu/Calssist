@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+tools/.fake_tracker.json
+tools/fake_sessions/

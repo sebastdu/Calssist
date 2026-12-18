@@ -1,0 +1,36 @@
+# Calssist: ficheiros que nunca vão para o Git.
+# (backend/, firmware/ e web/ têm o seu próprio .gitignore para o lixo de cada ferramenta)
+
+# --- segredos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- dados reais (percursos GPS, base de dados, chave mestra) ---
+data/
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+firmware/logs/
+*.log
+
+# --- dependências e compilação ---
+node_modules/
+.venv/
+__pycache__/
+.pio/
+dist/
+dist-ssr/
+
+# --- ficheiros de trabalho e notas privadas (ideias, decisões, rascunhos) ---
+Claude outputs/
+notas/
+
+# --- sistema / editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/

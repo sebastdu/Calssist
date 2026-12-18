@@ -1,0 +1,16 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+web/dist
+web/dist-ssr
+backend/data
+backend/tests
+firmware
+hardware
+analysis
+docs
+.git
+.env
+*.md
+Claude outputs

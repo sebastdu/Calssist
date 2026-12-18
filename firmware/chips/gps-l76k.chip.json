@@ -1,0 +1,6 @@
+{
+  "name": "GPS L76K (simulado)",
+  "author": "Calssist",
+  "pins": ["VCC", "GND", "TX", "RX"],
+  "controls": []
+}

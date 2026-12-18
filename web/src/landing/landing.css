@@ -1,0 +1,162 @@
+/* hero: portátil = título + placar em cima, campo a toda a largura; telemóvel = título, campo, placar */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 't b' 'p p' 'c c' 'n n'; gap: 0 28px; align-items: end }
+.hero .ttl { grid-area: t; margin-bottom: 22px }
+.hero .board { grid-area: b; margin-bottom: 22px }
+.hero .pitch { grid-area: p }
+.hero .ctrl { grid-area: c }
+.hero .note { grid-area: n }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 't' 'p' 'b' 'c' 'n' }
+  .hero .board { margin: 14px 0 0 }
+}
+
+/* como funciona */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 26px }
+.step { padding: 0 22px 0 0 }
+.step svg { width: 100%; height: 120px; margin-bottom: 10px }
+.step h3 { font: 700 28px/1.1 var(--cond); margin: 0 0 6px }
+.step p { margin: 0; color: var(--mute) }
+.anim .sweep { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.4, 0, .2, 1) calc(var(--d, 0s) + .3s) }
+.anim .in .sweep { transform: none }
+.anim .wv { opacity: 0; transition: opacity .4s calc(var(--d, 0s) + .4s + var(--w) * .25s) }
+.anim .in .wv { opacity: 1 }
+.anim .gb rect { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1) calc(var(--d, 0s) + .3s + var(--i) * .08s) }
+.anim .in .gb rect { transform: none }
+
+.evo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 30px; align-items: end }
+
+/* hardware */
+.hw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 36px; align-items: center }
+.hw-svg { width: 100%; height: auto }
+.parts { width: 100%; border-collapse: collapse; font-size: 16px }
+.parts th, .parts td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line) }
+.parts th { color: var(--mute); font-weight: 500 }
+.part-note { display: block; margin-top: 3px; font-size: 14px; color: var(--mute) }
+
+/* testes */
+.tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 28px }
+.test { position: relative; padding: 18px 18px 18px 20px; background: color-mix(in srgb, var(--ink) 3%, transparent); border: 1px solid var(--line); border-radius: 10px }
+.test::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--g) }
+.test-atencao::before { background: var(--amb) }
+.test header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline }
+.test-name { font: 700 13px Barlow, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--g) }
+.test-atencao .test-name { color: var(--amb) }
+.test time { font-size: 13px; color: var(--mute); white-space: nowrap }
+.test-result { font: 700 22px/1.2 "Barlow Condensed", Barlow, sans-serif; margin: 10px 0 0 }
+.test-note { font-size: 15px; color: var(--mute); margin: 8px 0 0 }
+
+/* fecho */
+.cta { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between }
+.plat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+.plat span { font: 600 14px Barlow, sans-serif; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--mute) }
+.plat span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--amb) }
+.plat .on { color: var(--ink); border-color: var(--g) }
+.plat .on::before { background: var(--g) }
+
+footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; align-items: center }
+
+@media (max-width: 900px) { .evo, .hw { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 600px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 22px } }
+
+/* ---------- navegação da landing ---------- */
+.nav.site .wrap { gap: 18px; flex-wrap: nowrap; transition: padding .3s }
+.nav.site .brand { flex: none; margin-right: auto; transition: font-size .3s }
+.nav.site .brand svg { transition: width .3s, height .3s }
+.nav.site.compact { background: color-mix(in srgb, var(--bg) 96%, transparent) }
+.nav.site.compact .wrap { padding-block: 6px }
+.nav.site.compact .brand { font-size: 19px }
+.nav.site.compact .brand svg { width: 24px; height: 24px }
+
+.nav.site .links { position: relative; gap: 4px; flex-wrap: nowrap }
+.nav.site .links a { flex: none; display: flex; align-items: baseline; gap: 6px; padding: 8px 10px; font-size: 15px; white-space: nowrap; border-radius: 4px; transition: color .2s }
+.nav.site .links a.cur::after { content: none }
+.nav.site .links a:hover { color: var(--ink) }
+.num { flex: none; font: 700 12px/1 var(--cond); color: var(--g); letter-spacing: .04em; opacity: .75 }
+.nav.site .links a.cur .num { opacity: 1 }
+.ind { position: absolute; left: 0; bottom: -2px; height: 3px; width: 0; background: var(--g); border-radius: 2px; opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.3, .9, .3, 1), width .45s cubic-bezier(.3, .9, .3, 1), opacity .3s }
+
+.nav-cta { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 6px; background: var(--g); color: #04130c; font-weight: 600; text-decoration: none; white-space: nowrap }
+.nav-cta span { transition: transform .2s }
+/* quando o texto muda (Entrar → Abrir dashboard) o botão aparece suavemente */
+.nav-cta { animation: cta-in .35s ease both }
+@keyframes cta-in { from { opacity: 0; transform: translateY(-4px) } }
+.nav-cta:hover span { transform: translateX(3px) }
+
+/* placar ao vivo */
+.bug { flex: none; display: flex; align-items: stretch; min-height: 0; height: 32px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--panel); font: 700 17px/1 var(--cond); cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .3s, transform .3s; visibility: hidden }
+.bug:not(.on) { position: absolute }
+.bug.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible }
+.bug > span { display: flex; align-items: center; padding: 0 9px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.bug i { font: 500 12px Barlow, sans-serif; color: var(--mute); margin-left: 3px }
+.bug-tag { background: var(--hot); padding: 0 8px !important }
+.bug-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff }
+.bug.playing .bug-tag::before { animation: blink 1s steps(2, start) infinite }
+.bug-clock { background: var(--ink); color: #06100c; min-width: 4.2em; justify-content: center }
+.bug-spd { border-left: 5px solid var(--g) }
+.bug:hover { box-shadow: 0 0 0 1px var(--g), 0 2px 0 rgba(0, 0, 0, .35) }
+@keyframes blink { to { visibility: hidden } }
+
+/* botão do menu (2 traços que viram X) */
+.menu-btn { display: none; flex: none; position: relative; width: 44px; min-height: 40px; padding: 0; background: transparent; border-color: var(--line) }
+.menu-btn span { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--ink); transition: transform .3s, top .3s }
+.menu-btn span:first-child { top: 15px }
+.menu-btn span:last-child { top: 23px }
+.open .menu-btn span:first-child { top: 19px; transform: rotate(45deg) }
+.open .menu-btn span:last-child { top: 19px; transform: rotate(-45deg) }
+
+/* painel do menu */
+.sheet { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%); background: var(--bg); overflow-y: auto; z-index: 8 }
+.sheet .wrap { display: grid; padding: 18px max(5vw, 16px) 40px; gap: 0 }
+.sheet a { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font: 700 34px/1 var(--cond); text-decoration: none; color: var(--mute) }
+.sheet a .num { font-size: 16px }
+.sheet a.cur { color: var(--ink) }
+.sheet .sheet-cta { justify-content: center; margin-top: 24px; padding: 14px; border: 0; border-radius: 8px; background: var(--g); color: #04130c; font: 600 18px Barlow, sans-serif }
+.anim .sheet:not([hidden]) a { animation: sheet-in .4s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k, 5) * 40ms) }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(12px) } }
+
+/* Menu em painel quando os links não cabem: o Nav mede e põe .collapsed (depende das fontes e do placar).
+   Abaixo de 900 px fica recolhido logo pelo CSS, antes de o JS correr. */
+.nav.site.collapsed .links { position: absolute; visibility: hidden; pointer-events: none }
+.nav.site.collapsed .menu-btn { display: block }
+.nav.site:not(.collapsed) .sheet { display: none }
+@media (max-width: 900px) {
+  .nav.site .links { position: absolute; visibility: hidden; pointer-events: none }
+  .nav.site .menu-btn { display: block }
+}
+@media (max-width: 600px) {
+  .nav.site .nav-cta { display: none }
+  .bug-km { display: none !important }
+  .bug { font-size: 15px; height: 30px }
+  .bug > span { padding: 0 7px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bug.playing .bug-tag::before { animation: none }
+}
+
+/* ---------- desenhos a giz nas margens dos ecrãs largos ----------
+   Ficam fora da coluna de conteúdo (1240 px), um de cada lado, centrados na altura da secção.
+   Só aparecem quando a margem tem espaço para eles; em portáteis e telemóveis não há margem vazia. */
+.has-chalk { position: relative; overflow: clip }
+.has-chalk > .wrap { position: relative; z-index: 1 }
+.chalk { position: absolute; z-index: 0; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .14 }
+.chalk path { vector-effect: non-scaling-stroke }
+.chalk .dash { stroke-dasharray: .03 .04 }
+.chalk .net { stroke-width: 1.8; opacity: .6 }
+.chalk-txt { fill: var(--ink); stroke: none; font-family: var(--cond); font-weight: 600; letter-spacing: .02em }
+.chalk-side { top: 50%; height: auto; width: min(340px, calc((100vw - 1240px) / 2 - 100px)); transform: translateY(-50%) }
+.chalk-l { right: calc(50% + 620px + 50px) }
+.chalk-r { left: calc(50% + 620px + 50px) }
+@media (max-width: 1720px) { .chalk-side { display: none } }
+
+/* desenha-se como se alguém estivesse a riscar */
+.anim .chalk path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.45, 0, .3, 1) calc(var(--i) * .08s + .2s) }
+.anim .chalk.in path { stroke-dashoffset: 0 }
+.anim .chalk .dash { stroke-dasharray: .03 .04; stroke-dashoffset: 0; opacity: 0; transition: opacity .7s calc(var(--i) * .08s + .2s) }
+.anim .chalk.in .dash { opacity: 1 }
+.anim .chalk .net { opacity: 0; transition: opacity .8s .8s }
+.anim .chalk.in .net { opacity: .6 }
+.anim .chalk .chalk-txt { opacity: 0; transition: opacity .8s 1.2s }
+.anim .chalk.in .chalk-txt { opacity: 1 }

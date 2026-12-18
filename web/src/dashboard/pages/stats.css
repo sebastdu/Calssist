@@ -1,0 +1,121 @@
+/* ---------- vista Stats ---------- */
+.stats { display: grid; gap: 44px }
+.stats h2 { font-size: 26px; margin: 0 }
+.stats .note { margin: 4px 0 16px }
+.stats-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap }
+.stats-head h1 { font-size: clamp(40px, 5vw, 52px) }
+.stats-head .note { margin: 8px 0 0 }
+
+.totals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-top: -18px }
+.totals div { padding: 16px 0 16px 22px; border-left: 1px solid var(--line) }
+.totals div:first-child { padding-left: 0; border-left: 0 }
+.totals small { display: block; font-size: 13px; color: var(--mute) }
+.totals b { font: 800 36px/1.1 var(--cond) }
+.totals i { font-style: normal; font-size: 18px; color: var(--mute) }
+
+.stats-row { display: flex; flex-wrap: wrap; gap: 48px }
+.st-zones, .st-cal { flex: 1 1 380px }
+.st-weeks, .st-speed { flex: 1.4 1 480px }
+
+.donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 28px }
+.donut { position: relative; width: 200px; height: 200px }
+.donut svg { transform: rotate(-90deg) }
+.donut-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center }
+.donut-c b { font: 800 34px/1 var(--cond) }
+.donut-c small { font-size: 12px; color: var(--mute) }
+.donut-legend { flex: 1 1 170px; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+.donut-legend li { display: flex; align-items: center; gap: 10px; font-size: 15px }
+.donut-legend i { width: 12px; height: 12px; border-radius: 3px }
+.donut-legend span { flex: 1 1 auto }
+.donut-legend small { color: var(--mute); font-size: 13px }
+.donut-legend b { width: 40px; text-align: right }
+
+.wbars { position: relative; height: 240px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid rgba(234, 246, 240, .2); padding-bottom: 0 }
+.wbars > div { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; position: relative }
+.wbars small { font-size: 12px; text-align: center; color: #b7cbc1; margin-bottom: 4px }
+.wbars i { display: block; background: var(--g); border-radius: 4px 4px 0 0 }
+.wbars span { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--mute) }
+.wbars-avg { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(234, 246, 240, .4); z-index: 1; pointer-events: none }
+.st-weeks { padding-bottom: 22px }
+
+.sdots { width: 100% }
+.sdots .ax { fill: var(--mute); font: 500 12px Barlow, sans-serif }
+.sdots .rec { fill: var(--amb); font: 700 13px Barlow, sans-serif }
+.sdots a:focus-visible circle { stroke: #fff; stroke-width: 2 }
+
+.cal { display: flex; gap: 10px }
+.cal-wd { display: grid; grid-template-rows: repeat(7, 18px); gap: 4px; font-size: 11px; color: var(--mute); line-height: 18px }
+.cal-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 18px); grid-auto-columns: 18px; gap: 4px; overflow-x: auto; padding: 2px }
+.cal-grid i { width: 18px; height: 18px; border-radius: 4px }
+.cal-legend { display: flex; gap: 6px; align-items: center; margin-top: 14px; font-size: 12px; color: var(--mute) }
+.cal-legend i { width: 14px; height: 14px; border-radius: 3px }
+
+.recs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-top: 16px }
+.recs > * { display: block; padding: 18px 0 18px 22px; border-left: 1px solid var(--line); text-decoration: none; color: var(--ink) }
+.recs > :first-child { padding-left: 0; border-left: 0 }
+.recs small { display: block; font-size: 13px; color: var(--mute) }
+.recs b { display: block; font: 800 32px/1.1 var(--cond); color: var(--amb); margin-top: 4px }
+.recs span { font-size: 13px; color: #b7cbc1 }
+.recs a:hover span { color: var(--g) }
+
+.tbl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px }
+.tbl-head button { display: flex; align-items: center; gap: 8px; background: transparent; border-radius: 8px }
+.stbl { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 15px }
+.stbl th, .stbl td { padding: 12px 14px; border-bottom: 1px solid rgba(234, 246, 240, .08); text-align: left; white-space: nowrap }
+.stbl thead th { border-bottom-color: rgba(234, 246, 240, .2); padding: 0 }
+.stbl thead button { width: 100%; min-height: 40px; padding: 0 14px; border: 0; background: transparent; color: var(--mute); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-align: inherit }
+.stbl thead button:hover { color: var(--ink) }
+.stbl .n, .stbl .n button { text-align: right }
+.stbl tbody th { font-weight: 600 }
+.stbl tbody th a { color: var(--ink); text-decoration: none }
+.stbl tbody th a:hover { color: var(--g) }
+.stbl td.best { color: var(--amb) }
+.stbl tbody tr:last-child > * { border-bottom: 0 }
+.linkish { min-height: 0; padding: 0; border: 0; background: none; color: var(--g); font-size: 14px; text-decoration: underline }
+
+@media (max-width: 800px) {
+  .totals, .recs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .totals div, .recs > * { padding-left: 0; border-left: 0; border-bottom: 1px solid var(--line) }
+}
+
+/* ---------- movimento ---------- */
+.donut svg { overflow: visible }
+.donut circle { transition: transform .25s cubic-bezier(.2, .8, .2, 1), stroke-width .25s, opacity .25s; cursor: pointer }
+.donut circle.dim { opacity: .3 }
+.donut-c b, .donut-c small { transition: color .2s }
+.donut-legend li { transition: opacity .2s }
+.donut-legend li.dim { opacity: .35 }
+.donut-legend button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 8px; margin: 0 -8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font-size: 15px; text-align: left }
+.donut-legend li.on button { background: rgba(234, 246, 240, .06) }
+.donut-legend button:focus-visible { outline: 2px solid var(--g) }
+
+.wbars > div { transition: opacity .2s }
+.wbars > div.dim { opacity: .35 }
+.wbars > div.on i { opacity: 1 !important; box-shadow: 0 0 0 2px rgba(30, 232, 157, .35) }
+.wbars > div.on small { color: var(--ink); font-weight: 700 }
+.wbars i { transform-origin: bottom; animation: bar-up .7s cubic-bezier(.2, .8, .2, 1) both; transition: height .5s cubic-bezier(.2, .8, .2, 1), box-shadow .2s }
+@keyframes bar-up { from { transform: scaleY(0) } }
+.wbars-avg em { position: absolute; right: 0; top: -18px; font: normal 600 11px Barlow, sans-serif; color: var(--mute) }
+.st-weeks .note b { color: var(--ink) }
+
+.sdots { position: relative }
+.sdots .ma { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; animation: draw 1.2s .2s cubic-bezier(.4, 0, .2, 1) forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.sdots .dot { transition: r .15s; animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: center }
+@keyframes pop { from { transform: scale(0) } }
+.tip { position: absolute; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none; background: var(--ink); color: #06100c; border-radius: 10px; padding: 8px 12px; display: grid; justify-items: center; gap: 1px; white-space: nowrap; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); animation: tip-in .15s ease-out }
+.tip::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: var(--ink); transform: translateX(-50%) rotate(45deg); border-radius: 2px }
+.tip.below { transform: translate(-50%, 16px) }
+.tip.below::after { bottom: auto; top: -6px }
+.tip small { font-size: 12px; color: #4d6b5f; font-weight: 600 }
+.tip b { font: 800 26px/1 var(--cond) }
+.tip b i { font-style: normal; font-size: 14px; color: #4d6b5f }
+.tip span { font-size: 12px; font-weight: 700 }
+.tip .up { color: #0b8a5c } .tip .down { color: #c0392b } .tip .amb { color: #a87400 }
+@keyframes tip-in { from { opacity: 0; margin-top: 4px } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wbars i, .sdots .dot, .tip { animation: none }
+  .sdots .ma { animation: none; stroke-dashoffset: 0 }
+  .donut circle { transition: none }
+}

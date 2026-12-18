@@ -1,0 +1,68 @@
+/* ---------- navegação do dashboard ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+
+.dnav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.dnav-in { display: flex; align-items: center; gap: 28px; padding: 12px max(5vw, 16px); max-width: calc(1240px + 2 * max(5vw, 16px)); box-sizing: border-box; transition: padding .25s }
+.dnav.compact .dnav-in { padding-block: 6px }
+.dnav .brand { position: relative; flex: none; color: var(--ink) }
+.dnav .brand svg { transition: width .25s, height .25s }
+.dnav.compact .brand svg { width: 24px; height: 24px }
+.demo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amb); box-shadow: 0 0 0 3px rgba(255, 200, 61, .18); align-self: flex-start; margin-left: -4px }
+
+/* separadores */
+.dtabs { position: relative; display: flex; gap: 4px }
+.dtabs a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; color: var(--mute); text-decoration: none; font-weight: 600; transition: color .2s, background .2s }
+.dtabs a:hover { color: var(--ink); background: rgba(234, 246, 240, .05) }
+.dtabs a.cur { color: var(--ink) }
+.dtabs a.cur svg { color: var(--g) }
+.dtabs a:focus-visible { outline: 2px solid var(--g); outline-offset: 2px }
+.dtabs-ind { position: absolute; left: 0; bottom: -13px; height: 2px; border-radius: 2px; background: var(--g); transition: transform .35s cubic-bezier(.3, .8, .2, 1), width .35s cubic-bezier(.3, .8, .2, 1), bottom .25s; pointer-events: none }
+.dnav.compact .dtabs-ind { bottom: -7px }
+
+/* lado direito */
+.dnav-right { margin-left: auto; display: flex; align-items: center; gap: 12px }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--mute); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap }
+.chip:hover { color: var(--ink); border-color: rgba(234, 246, 240, .3) }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute) }
+.chip i.fresh { background: var(--g); box-shadow: 0 0 0 3px rgba(30, 232, 157, .2) }
+
+.cchip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; border-radius: 10px; text-decoration: none; color: var(--c) }
+.cchip svg { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .4)); transition: transform .25s cubic-bezier(.3, 1.5, .5, 1) }
+.cchip:hover svg { transform: rotate(-6deg) scale(1.08) }
+.cchip b { font: 800 24px/1 var(--cond) }
+.cchip.glow svg { animation: chip-glow 1.3s ease-in-out 2 }
+@keyframes chip-glow { 50% { filter: drop-shadow(0 0 10px rgba(var(--rgb), .9)); transform: scale(1.15) } }
+
+.umenu { position: relative }
+.avatar { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); color: var(--ink); font: 700 18px/1 var(--cond) }
+.avatar:hover, .avatar[aria-expanded=true] { border-color: var(--g) }
+.avatar.cur { border-color: var(--g); color: var(--g) }
+.umenu-pop { position: absolute; right: 0; top: calc(100% + 10px); min-width: 240px; padding: 6px; border-radius: 14px; background: var(--panel); border: 1px solid rgba(234, 246, 240, .16); box-shadow: 0 18px 40px rgba(0, 0, 0, .5); display: grid; animation: pop-in .16s ease-out; z-index: 30 }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) } }
+.umenu-head { display: grid; padding: 10px 12px 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px }
+.umenu-head small { color: var(--mute); font-size: 13px }
+.umenu-pop [role=menuitem] { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-weight: 500; text-align: left }
+.umenu-pop [role=menuitem]:hover, .umenu-pop [role=menuitem]:focus-visible { background: rgba(234, 246, 240, .07); outline: none }
+.umenu-pop .out { color: #ff8a80 }
+
+/* barra de baixo (telemóvel) */
+.dbottom { display: none }
+
+@media (max-width: 1000px) {
+  .chip.last { display: none }
+}
+@media (max-width: 760px) {
+  .dtabs, .umenu { display: none }
+  .dnav-in { gap: 12px }
+  .dbottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom) }
+  .dbottom a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; color: var(--mute); text-decoration: none; font-size: 12px; font-weight: 600; position: relative }
+  .dbottom a svg { width: 22px; height: 22px }
+  .dbottom a.cur { color: var(--ink) }
+  .dbottom a.cur svg { color: var(--g) }
+  .dbottom a.cur::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 2px; border-radius: 2px; background: var(--g) }
+  .dmain { padding-bottom: calc(80px + env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtabs-ind, .dnav-in, .cchip svg { transition: none }
+  .cchip.glow svg, .umenu-pop { animation: none }
+}

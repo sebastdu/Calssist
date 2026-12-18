@@ -1,0 +1,7 @@
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+SQLAlchemy==2.1.10
+argon2-cffi==25.1.0
+pydantic[email]==2.14.4
+cryptography==50.0.1
+tzdata>=2024.1   # fusos horários no Windows (o dia é contado na hora de Portugal)

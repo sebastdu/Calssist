@@ -1,0 +1,9 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/wokwi/firmware.merged.bin'  # imagem completa (gerada pelo merge_bin.py)
+elf = '.pio/build/wokwi/firmware.elf'
+
+# GPS L76K simulado (compilar antes: wokwi-cli chip compile chips/gps-l76k.chip.c -o chips/gps-l76k.chip.wasm)
+[[chip]]
+name = 'gps-l76k'
+binary = 'chips/gps-l76k.chip.wasm'
